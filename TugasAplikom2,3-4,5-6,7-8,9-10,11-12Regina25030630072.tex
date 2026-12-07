@@ -1,0 +1,1491 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{euleroutput}
+  &expand((x+1)^3)
+  &factor(x^2 - 5*x + 6)
+  &ratsimp((x^2 - 1) / (x - 1))
+  &expand((x+1)^3)
+  &factor(x^2 - 5*x + 6)
+  &ratsimp((x^2 - 1) / (x - 1))
+  &expand((x+1)^3)
+  &factor(x^2 - 5*x + 6)
+  &ratsimp((x^2 - 1) / (x - 1))
+  &expand((x+1)^3)
+  &factor(x^2 - 5*x + 6)
+  &ratsimp((x^2 - 1) / (x - 1))
+\end{euleroutput}
+\begin{eulercomment}
+Regina Klasina Nubatonis\\
+Matematika\\
+25030630072
+
+\begin{eulercomment}
+\eulerheading{PENGENALAN SOFTWARE MATEMATIKA}
+\begin{eulerttcomment}
+ ** 1.1 Apa itu software matematika program komputer atau aplikasi
+\end{eulerttcomment}
+\begin{eulercomment}
+digital yang dirancang khusus untuk menganalisis, menyelesaikan,
+memodelkan, dan memvisualisasikan berbagai persoalan matematika\\
+\end{eulercomment}
+\eulersubheading{1.2 Macam-macam software mtk}
+\begin{eulercomment}
+ada EMT, GeoGebra, Photomath, Mathway, dan sebagainya\\
+\end{eulercomment}
+\eulersubheading{1.3 Apa itu Eular Math Toolbox ?}
+\begin{eulercomment}
+Sebuah perangkat lunak matematika interaktif gratis dan open-source
+yang menggabungkan fitur komputasi numerik, aljabar simbolik, serta
+visualisasi grafik.\\
+\end{eulercomment}
+\eulersubheading{1.4 Siapa pembuat dan Penggunanya ?}
+\begin{eulercomment}
+Dikembangkan oleh René Grothmann. Penggunanya meliputi siswa,
+mahasiswa, guru, dosen, dan peneliti di bidang matematika, sains, dan
+teknik.\\
+\end{eulercomment}
+\eulersubheading{1.5 Kapan software ini dibuat ?}
+\begin{eulercomment}
+Pertama kali dikembangkan dan dirilis pada tahun 1988 dan terus
+mendapatkan pembaruan aktif hingga saat ini.\\
+\end{eulercomment}
+\eulersubheading{1.6 Darimana asal software ini  ?}
+\begin{eulercomment}
+Dikembangkan di Jerman dan didistribusikan secara global melalui
+internet (situs web resmi dan platform SourceForge).\\
+\end{eulercomment}
+\eulersubheading{1.7 Mengapa software ini dibuat ?}
+\begin{eulercomment}
+Untuk menyediakan perangkat bantu matematika yang kuat, interaktif,
+dan gratis guna memudahkan pengguna (khususnya dalam dunia pendidikan)
+melakukan eksperimen numerik dan visualisasi tanpa terkendala biaya
+lisensi perangkat lunak komersial yang mahal.\\
+\end{eulercomment}
+\eulersubheading{1.8 Bagaimana cara kerjanya ?}
+\begin{eulercomment}
+Menggunakan inti sistem numerik berbasis bahasa C/C++ untuk mengelola
+angka, vektor, dan matriks, serta terintegrasi dengan Maxima untuk
+menangani operasi aljabar simbolik melalui antarmuka bergaya buku
+catatan (notebook).
+
+\begin{eulercomment}
+\eulerheading{PENGGUNAAN SOFTWARE EMT UNTUK ALJABAR }
+\eulersubheading{2.1 Operasi bentuk aljabar}
+\begin{eulerprompt}
+>&expand((x+1)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 3 x  + 3 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&factor(x^2 - 5*x + 6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&ratsimp((x^2 - 1) / (x - 1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 1
+  
+\end{euleroutput}
+\eulersubheading{2.2 Perhitungan dengan berbagai operasi dan fungsi matematika}
+\begin{eulerprompt}
+>2 + 3 * 4
+\end{eulerprompt}
+\begin{euleroutput}
+  14
+\end{euleroutput}
+\begin{eulerprompt}
+>sqrt(25)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>sin(pi / 2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>log(exp(2))
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\eulersubheading{2.3 Perhitungan menggunakan bilangan kompleks}
+\begin{eulerprompt}
+>z1 = 3 + 4*I
+\end{eulerprompt}
+\begin{euleroutput}
+  3+4i
+\end{euleroutput}
+\begin{eulerprompt}
+>z2 = 1 - 2*I
+\end{eulerprompt}
+\begin{euleroutput}
+  1-2i
+\end{euleroutput}
+\begin{eulerprompt}
+>hasil = z1 * z2     
+\end{eulerprompt}
+\begin{euleroutput}
+  11-2i
+\end{euleroutput}
+\begin{eulerprompt}
+>abs(z1)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\eulersubheading{2.4 Perhitungan menggunakan fungsi buatan sendiri}
+\begin{eulercomment}
+mendefinisikan fungsi f(x) = x\textasciicircum{}2 + 3*x + 2
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^2 + 3*x + 2
+>f (2)
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulerprompt}
+>f (0)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\eulersubheading{2.5 Menyelesaikan persamaan dan sistem persamaan}
+\begin{eulercomment}
+menyeleseikan persamaan kuadrat x\textasciicircum{}2 + 3*x + 2
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2 - 5*x + 6 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+menyeleseikan sistem persamaan linear 
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([x + y = 5, x - y = 1], [x, y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 2]]
+  
+\end{euleroutput}
+\eulersubheading{2.6 Menyeleseikan pertidaksamaan dan sistem pertidaksamaan}
+\begin{eulercomment}
+Pertidaksamaan diselesaikan secara analitis atau menggunakan fungsi
+logika Maxima
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([x^2 - 4 < 0], [x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                     fourier_elim([x  - 4 < 0], [x])
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve(x^2 - 4 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 2, x = 2]
+  
+\end{euleroutput}
+\eulersubheading{2.7 Manipulasi dan perhitungan matriks dan vektor}
+\begin{eulerprompt}
+>A = [1, 2; 3, 4]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2 
+              3             4 
+\end{euleroutput}
+\begin{eulerprompt}
+>B = [5, 6; 7, 8]
+\end{eulerprompt}
+\begin{euleroutput}
+              5             6 
+              7             8 
+\end{euleroutput}
+\begin{eulerprompt}
+>C = A + B
+\end{eulerprompt}
+\begin{euleroutput}
+              6             8 
+             10            12 
+\end{euleroutput}
+\begin{eulerprompt}
+>det(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  -2
+\end{euleroutput}
+\begin{eulerprompt}
+>inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+             -2             1 
+            1.5          -0.5 
+\end{euleroutput}
+\eulersubheading{2.8 Penerapan aljabar untuk masalah sehari-hari}
+\begin{eulercomment}
+menentukan harga barang dari sistem persamaan belanja\\
+2 buku + 1 pensil = 8000, 1 buku + 3 pensil = 9000
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([2*b + p = 8000, b + 3*p = 9000], [b,p])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [[b = 3000, p = 2000]]
+  
+\end{euleroutput}
+\eulerheading{PENGGUNAAN SOFTWARE EMT UNTUK PLOT 2D}
+\eulersubheading{3.1 Menggambar Grafik Fungsi satu Variabel dalam ekspresi langsung}
+\begin{eulerprompt}
+>plot2d("x^3 - 3*x", -3, 3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-001.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.2 Menggambar Grafik Fungsi Satu Variabel yang Rumusnya Disimpan}
+\begin{eulercomment}
+dalam Variabel Ekspresi
+\end{eulercomment}
+\begin{eulerprompt}
+>ekspresi := "x^2 - 4"
+\end{eulerprompt}
+\begin{euleroutput}
+  x^2 - 4
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(ekspresi, -3, 3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-002.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.3 Menggambar Grafik Fungsi Satu Variabel yang Fungsinya}
+\begin{eulercomment}
+Didefinisikan sebagai Fungsi Numerik
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^2 * exp(-x^2)
+>plot2d("f(x)", -3, 3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-003.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.4 Menggambar Grafik Fungsi Satu Variabel yang Fungsinya}
+\begin{eulercomment}
+Didefinisikan sebagai Fungsi Simbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(x):= sin(x) + cos(x)
+>plot2d("g(x)",-3,3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-004.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.5 & 3.6 Menggambar Beberapa Kurva Sekaligus dan Menggambar}
+\begin{eulercomment}
+Beberapa Kurva dalam Satu Bidang Koordinat
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["sin(x)","cos(x)"],0,2*pi) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-005.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.7 Menuliskan Label Sumbu Koordinat, Label Kurva, dan Keterangan}
+\begin{eulercomment}
+Kurva
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)",0,2*pi,title="Grafik Sinus",xl="Sumbu X",yl="Sumbu Y") ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-006.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.8 Mengatur Ukuran Gambar, Format (Style), dan Warna Kurva}
+\begin{eulerprompt}
+>plot2d("x^2",-2,2, color=12, thickness=2, style="--") ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-007.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.9 Menggambar Sekumpulan Kurva dengan satu Perintah plot2d}
+\begin{eulerprompt}
+>plot2d("x",-1,1,color=2); plot2d("x^2",-1,1,color=3,>add); plot2d("x^3",-1,1,color=1,>add) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-008.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.10 Membuat Gambar Kurva yang Bersifat Interaktif}
+\begin{eulerprompt}
+>a=1
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("sin(a*x)",0,2*pi) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-009.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.11 Menggambar Kurva Fungsi Parametrik}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,100); plot2d(sin(t),cos(t),a=0,b=2*pi) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-010.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.12 Menggambar Kurva Fungsi Implisit}
+\begin{eulerprompt}
+>plot2d("x^2+y^2-4",r=2,level=0) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-011.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.13 Menggambar Kurva Fungsi Kompleks}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,200); z=exp(1i*t); plot2d(exp(z),a=0,b=3,c=-1.5,d=1.5) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-012.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.14 Menggambar Daerah yang Dibatasi oleh Beberapa Kurva}
+\begin{eulerprompt}
+>plot2d("x",0,1,color=2,thickness=2)
+>plot2d("x^2",0,1,color=3,thickness=2,>add)
+>plot2d("max(x^2,x)",0,1,>filled,fillcolor=14,>add) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-013.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{3.15 Menggambar Segi banyak}
+\begin{eulerprompt}
+>x=[0,2,3,1,0]; y=[0,0,2,3,0]; plot2d(x,y,a=-1,b=4,c=-1,d=4,color=2,thickness=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-014.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulerheading{PENGGUNAAN SOFTWARE EMT UNTUK PLOT 3D }
+\eulersubheading{4.1 Menggambar Grafik Fungsi Dua Variabel dalam Bentuk Ekspresi}
+\begin{eulercomment}
+Langsung
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2 + y^2", -2, 2, -2, 2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-015.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.2 Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan}
+\begin{eulercomment}
+dalam Variabel Ekspresi
+\end{eulercomment}
+\begin{eulerprompt}
+>eksp3d := "sin(x)*cos(y)"; plot3d(eksp3d, -pi, pi, -pi, pi) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-016.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.3 Menggambar Grafik Fungsi Dua Variabel yang Fungsinya}
+\begin{eulercomment}
+Didefinisikan sebagai Fungsi Numerik
+\end{eulercomment}
+\begin{eulerprompt}
+>function f3(x,y) := x^2 - y^2; plot3d("f3", -2, 2, -2, 2)
+\end{eulerprompt}
+\eulersubheading{4.4 Menggambar Grafik Fungsi Dua Variabel yang Fungsinya}
+\begin{eulercomment}
+Didefinisikan sebagai Fungsi Simbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>g3 &= cos(sqrt(x^2+y^2)); plot3d(g3, -3, 3, -3, 3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-017.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.5 Menggambar Data $x$, $y$, $z$ pada ruang Tiga Dimensi (3D)}
+\begin{eulerprompt}
+>x=linspace(-2,2,20); y=linspace(-2,2,20); X=ones(size(y)).*x'; Y=y.*ones(size(x))'; Z=X.^2+Y.^2; plot3d(X,Y,Z,>points) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-018.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.6 Membuat Gambar Grafik Tiga Dimensi (3D) yang Bersifat}
+\begin{eulercomment}
+Interaktif dan animasi grafik 3D
+\end{eulercomment}
+\begin{eulerprompt}
+>for phi=0 to 360 step 30; plot3d("x^2+y^2",-2,2,-2,2,angle=phi*pi/180); wait(100); end;
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-019.png}
+\eulersubheading{4.7 Menggambar Fungsi Parametrik Tiga Dimensi (3D)}
+\begin{eulerprompt}
+>t=linspace(0,4*pi,200); plot3d(cos(t),sin(t),t/(2*pi),>points) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-020.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.8 Menggambar Fungsi Implisit Tiga Dimensi (3D)}
+\begin{eulerprompt}
+>t=linspace(0,pi,40)'; phi=linspace(0,2*pi,40); plot3d(2*sin(t).*cos(phi),2*sin(t).*sin(phi),2*cos(t).*ones(size(phi))) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-021.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.9 Menggambar Titik pada ruang Tiga Dimensi (3D)}
+\begin{eulerprompt}
+>plot3d([0,1,-1],[0,1,1],[0,2,1],>points,color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-022.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.10 Mengatur tampilan, warna dan sudut pandang gambar permukaan}
+\begin{eulercomment}
+Tiga Dimensi (3D)
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("sin(sqrt(x^2+y^2))",-5,5,-5,5,angle=45°,height=30°,>hue) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-023.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.11 Menampilkan kontur dan bidang kontur permukaan Tiga Dimensi}
+\begin{eulercomment}
+(3D)
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",-2,2,-2,2,>contour) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-024.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.12 Menggambar Grafik Tiga Dimensi dalam modus anaglif}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",-2,2,-2,2,>anaglyph) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-025.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.13 Menggambar Diagram Batang Tiga Dimensi}
+\begin{eulerprompt}
+>A=[1,2,3; 2,4,1; 3,1,2]; plot3d(A, >bar) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-026.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.14 Menggambar Permukaan Benda Putar}
+\begin{eulerprompt}
+>t=linspace(0,pi,50)'; phi=linspace(0,2*pi,50); r=sin(t)+1.5; plot3d(r.*cos(phi),r.*sin(phi),t.*ones(size(phi))) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-027.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{4.15 Menggambar Grafik 3D dengan Povray di EMT}
+\begin{eulerprompt}
+>load "povray"
+\end{eulerprompt}
+\begin{euleroutput}
+  Functions to generate Povray files for the open Raytracer. 
+\end{euleroutput}
+\begin{eulerprompt}
+>povstart(-2,2); povsphere([0,0,0],1,povlook(red)); povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\eulerheading{MENGGUNAKAN EMT UNTUK KALKULUS}
+\eulersubheading{5.1 Fungsi (fungsi aljabar, trigonometri, eksponensial, logaritma,}
+\begin{eulercomment}
+komposisi fungsi): definisi, kurva, dan sifat-sifatnya;
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^2 + 1
+>function g(x) := sin(x)
+>function h(x) := exp(x)
+>function k(x) := log(x)
+>f(2); g(pi/2); h(1); k(E); f(g(1))
+\end{eulerprompt}
+\begin{euleroutput}
+  1.70807341827
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f(x)", -2, 2); plot2d("g(x)", 0, 2*pi, >add, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-028.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{5.2 Limit Fungsi (mencakup semua jenis fungsi di atas): definisi}
+\begin{eulercomment}
+limit kiri, limit kanan, limit, visualisasi limit
+\end{eulercomment}
+\begin{eulerprompt}
+>$limit((sin(x))/x, x, 0)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$limit(1/x, x, 0, minus); $limit(1/x, x, 0, plus)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\infty 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>x=0.1; (sin(x))/x
+\end{eulerprompt}
+\begin{euleroutput}
+  0.998334166468
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("(sin(x))/x", -pi, pi) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-031.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{5.3 Turunan Fungsi (mencakup semua jenis fungsi di atas): definisi,}
+\begin{eulercomment}
+visualisasi dan kurva fungsi turunan, sifat-sifat, dan aplikasinya
+\end{eulercomment}
+\begin{eulerprompt}
+>$diff(x^3 - 3*x, x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+3\,x^2-3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function p(x) := x^3 - 3*x
+>diff("p(x)", 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulerprompt}
+>function dp(x) := 3*x^2 - 3
+>plot2d("p(x)", -2.5, 2.5)
+>plot2d("dp(x)", -2.5, 2.5, >add, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-033.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{5.4 Integral Tak Tentu (mencakup semua jenis fungsi di atas):}
+\begin{eulercomment}
+definisi, kurva fungsi antiderivatif, sifat-sifat, dan rumus-rumus
+integral tak tentu
+\end{eulercomment}
+\begin{eulerprompt}
+>$integrate(x^2 + cos(x), x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sin x+\frac{x^3}{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$integrate(exp(2*x), x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{e^{2\,x}}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^3/3 + sin(x)", -3, 3, color=1); plot2d("x^3/3 + sin(x) + 1", -3, 3, >add, color=2); plot2d("x^3/3 + sin(x) - 1", -3, 3, >add, color=3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-036.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{5.5 Integral Tentu (mencakup semua jenis fungsi di atas): definisi,}
+\begin{eulercomment}
+visualisasi, sifat-sifat, dan aplikasi integral tentu
+\end{eulercomment}
+\begin{eulerprompt}
+>$integrate(x^2, x, 0, 2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{8}{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>integrate("x^2", 0, 2)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.66666666667
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("x^2", 0, 2, >filled, fillcolor=14) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-038.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{5.6 Barisan dan Deret: definisi, visualisasi, rumus deret}
+\begin{eulercomment}
+berhingga, rumus deret tak hinga, limit barisan, kekonvergenan barisan
+dan deret, dan aplikasinya
+\end{eulercomment}
+\begin{eulerprompt}
+>n=1:20; a=1./n; plot2d(n, a, >points, color=2)
+>$limit(1/n, n, inf)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>s=sum(1./(2^(1:15))); s
+\end{eulerprompt}
+\begin{euleroutput}
+  0.999969482422
+\end{euleroutput}
+\begin{eulerprompt}
+>$sum(1/2^k, k, 1, inf)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=1}^{\infty }{\frac{1}{2^{k}}}
+\]
+\end{eulerformula}
+\eulersubheading{5.7 Fungsi multivariabel: definisi, grafik, turunan, integral, dan}
+\begin{eulercomment}
+aplikasinya
+\end{eulercomment}
+\begin{eulerprompt}
+>function zf(x,y) := x^2 + y^2; plot3d("zf", -2, 2, -2, 2)
+>$diff(x^2*y + sin(y), x); $diff(x^2*y + sin(y), y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\cos y+x^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$integrate(integrate(x^2 + y^2, x, 0, 1), y, 0, 1)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{2}{3}
+\]
+\end{eulerformula}
+\eulerheading{MENGGUNAKAN EMT UNTUK GEOMETRI }
+\eulersubheading{6.1 & 6.2 memanggil program geometry.e untuk menggunakan}
+\begin{eulercomment}
+perintah-perintah/fungsi-fungsi geometri \& mengatur luas bidang
+koordinat untuk menggambar objek-objek geometri
+\end{eulercomment}
+\begin{eulerprompt}
+>load "geometry"
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>setplot(-5, 5, -5, 5); aspect(1)
+\end{eulerprompt}
+\eulersubheading{6.3 menggambar titik, ruas garis, garis, segi banyak, lingkaran,}
+\begin{eulercomment}
+ellips, parabola, hiperbola, dan objek-objek geometri lainnya
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [1, 2]; B = [4, 5]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  5]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1]], [A[2], B[2]], >points, color=1)
+>plot2d([A[1], B[1]], [A[2], B[2]], >add, color=2)
+>t = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(1 + 3*cos(t), 2 + 3*sin(t), >add, color=3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-043.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.4 menentukan titik tengah suatu ruas garis, titik potong dua}
+\begin{eulercomment}
+garis, titik potong garis dan lingkaran, titik potong dua lingkaran
+
+Titik tengah garis
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [-2, -1]; B = [4, 3]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  3]
+\end{euleroutput}
+\begin{eulerprompt}
+>M = (A + B)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1]], [A[2], B[2]], >points, color=1)
+>plot2d([A[1], B[1]], [A[2], B[2]], >add, color=1)
+>plot2d(M[1], M[2], >add, >points, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-044.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+titik potong dua garis
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve([y = 2*x - 1, y = -x + 5], [x, y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=2 , y=3 \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+titik potong garis dan lingkaran
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve([y = x + 1, x^2 + y^2 = 13], [x, y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=2 , y=3 \right]  , \left[ x=-3 , y=-2 \right] 
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+titik potong dua lingkaran
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve([x^2 + y^2 = 25, (x - 4)^2 + y^2 = 9], [x, y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=4 , y=3 \right]  , \left[ x=4 , y=-3 \right] 
+  \right] 
+\]
+\end{eulerformula}
+\eulersubheading{6.5 menentukan persamaan garis yang melalui dua titik, garis sumbu}
+\begin{eulercomment}
+suatu ruas garis, garis bagi sudut, garis berat, dll
+
+persamaan garis melalui dua titik
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [-2, -1]; B = [4, 3]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  3]
+\end{euleroutput}
+\begin{eulerprompt}
+>m = (B[2] - A[2])/(B[1] - A[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  0.666666666667
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("A[2] + m*(x - A[1])", -5, 5, color=1) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-048.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulerprompt}
+>$ratsimp(y - A[2] = ((B[2] - A[2])/(B[1] - A[1]))*(x - A[1]))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y-A_{2}=\frac{\left(B_{2}-A_{2}\right)\,x-A_{1}\,B_{2}+A_{1}\,A_{2}
+ }{B_{1}-A_{1}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+garis sumbu ruas garis
+\end{eulercomment}
+\begin{eulerprompt}
+>M = (A + B)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>m = (B[2] - A[2])/(B[1] - A[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  0.666666666667
+\end{euleroutput}
+\begin{eulerprompt}
+>msumbu = -1/m
+\end{eulerprompt}
+\begin{euleroutput}
+  -1.5
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1]], [A[2], B[2]], color=1)
+>plot2d("M[2] + msumbu*(x - M[1])", -5, 5, >add, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-050.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+garis berat segitiga
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [-3, -1]; B = [3, -1]; C = [0, 4]
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>MAB = (A + B)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  -1]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d([C[1], MAB[1]], [C[2], MAB[2]], >add, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-051.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+garis bagi sudut
+\end{eulercomment}
+\begin{eulerprompt}
+>P = [0, 0]; U = [4, 0]; V = [0, 4]
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>u = (U - P)/norm(U - P)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  0]
+\end{euleroutput}
+\begin{eulerprompt}
+>v = (V - P)/norm(V - P)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>d = u + v
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>t = linspace(0, 5, 50)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.1,  0.2,  0.3,  0.4,  0.5,  0.6,  0.7,  0.8,  0.9,  1,  1.1,
+  1.2,  1.3,  1.4,  1.5,  1.6,  1.7,  1.8,  1.9,  2,  2.1,  2.2,  2.3,
+  2.4,  2.5,  2.6,  2.7,  2.8,  2.9,  3,  3.1,  3.2,  3.3,  3.4,  3.5,
+  3.6,  3.7,  3.8,  3.9,  4,  4.1,  4.2,  4.3,  4.4,  4.5,  4.6,  4.7,
+  4.8,  4.9,  5]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([P[1], U[1]], [P[2], U[2]], color=1)
+>plot2d([P[1], V[1]], [P[2], V[2]], >add, color=1)
+>plot2d(P[1] + t*d[1], P[2] + t*d[2], >add, color=3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-052.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.6 menentukan titik pusat dan jari-jari suatu lingkaran}
+\begin{eulerprompt}
+>A = -4; B = 6; C = -12
+\end{eulerprompt}
+\begin{euleroutput}
+  -12
+\end{euleroutput}
+\begin{eulerprompt}
+>a = -A/2; b = -B/2
+\end{eulerprompt}
+\begin{euleroutput}
+  -3
+\end{euleroutput}
+\begin{eulerprompt}
+>r = sqrt(a^2 + b^2 - C)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>pusat = [a, b]
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  -3]
+\end{euleroutput}
+\begin{eulerprompt}
+>th = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(a + r*cos(th), b + r*sin(th), color=1)
+>plot2d(a, b, >add, >points, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-053.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.7 menentukan persamaan lingkaran yang melalui tiga titik}
+\begin{eulerprompt}
+>$sol: solve([( -2 - a)^2 + (1 - b)^2 = r^2, (2 - a)^2 + (3 - b)^2 = r^2, (4 - a)^2 + (-1 - b)^2 = r^2], [a, b, r])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a=1 , b=0 , r=-\sqrt{10} \right]  , \left[ a=1 , b=0
+  , r=\sqrt{10} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Gambar
+\end{eulercomment}
+\begin{eulerprompt}
+>a = 1; b = 0; r = sqrt(10)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.16227766017
+\end{euleroutput}
+\begin{eulerprompt}
+>th = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(a + r*cos(th), b + r*sin(th), color=1)
+>plot2d([-2, 2, 4], [1, 3, -1], >add, >points, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-055.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.8 menentukan titik pusat dan jari-jari lingkaran luar dan}
+\begin{eulercomment}
+lingkaran dalam suatu segitiga
+
+lingkaran luar segitiga
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [-3, -1]; B = [3, -1]; C = [0, 4]
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>MAB = (A + B)/2; MBC = (B + C)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.5,  1.5]
+\end{euleroutput}
+\begin{eulerprompt}
+>mAB = (B[2] - A[2])/(B[1] - A[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulerprompt}
+>mBC = (C[2] - B[2])/(C[1] - B[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  -1.66666666667
+\end{euleroutput}
+\begin{eulerprompt}
+> mSumbuBC = -1/mBC
+\end{eulerprompt}
+\begin{euleroutput}
+  0.6
+\end{euleroutput}
+\begin{eulerprompt}
+>$solve([x = MAB[1], y = MBC[2] + mSumbuBC*(x - MBC[1])], [x, y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x={\it MAB}_{1} , y=-{\it MBC}_{1}\,{\it mSumbuBC}+
+ {\it MAB}_{1}\,{\it mSumbuBC}+{\it MBC}_{2} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+gambar 
+\end{eulercomment}
+\begin{eulerprompt}
+>O = [0, 1.3]; rLuar = norm(A - O)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.78021163429
+\end{euleroutput}
+\begin{eulerprompt}
+>th = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>th = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d(O[1] + rLuar*cos(th), O[2] + rLuar*sin(th), >add, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-057.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+lingkaran dalam segitiga
+\end{eulercomment}
+\begin{eulerprompt}
+>a = norm(C - B); b = norm(A - C); c = norm(B - A)
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+\end{euleroutput}
+\begin{eulerprompt}
+>luas = 0.5*abs((B[1]-A[1])*(C[2]-A[2]) - (C[1]-A[1])*(B[2]-A[2]))
+\end{eulerprompt}
+\begin{euleroutput}
+  15
+\end{euleroutput}
+\begin{eulerprompt}
+>I = (a*A + b*B + c*C)/(a + b + c)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.698571]
+\end{euleroutput}
+\begin{eulerprompt}
+>rDalam = 2*luas/(a + b + c)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.69857113691
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d(I[1] + rDalam*cos(th), I[2] + rDalam*sin(th), >add, color=3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-058.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.9 menentukan persamaan dan menggambar parabola yang ditentukkan}
+\begin{eulercomment}
+titik fokus dan garis arahnya
+\end{eulercomment}
+\begin{eulerprompt}
+>xf = 0; yf = 2; d = -2
+\end{eulerprompt}
+\begin{euleroutput}
+  -2
+\end{euleroutput}
+\begin{eulerprompt}
+>$ratsimp((x - xf)^2 + (y - yf)^2 = (y - d)^2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it yf}^2-2\,y\,{\it yf}+y^2+{\it xf}^2-2\,x\,{\it xf}+x^2=y^2-2\,
+ d\,y+d^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(%, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=\frac{{\it yf}^2+{\it xf}^2-2\,x\,{\it xf}+x^2-d^2}{2\,
+ {\it yf}-2\,d} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>x = linspace(-6, 6, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-6,  -5.94,  -5.88,  -5.82,  -5.76,  -5.7,  -5.64,  -5.58,  -5.52,
+  -5.46,  -5.4,  -5.34,  -5.28,  -5.22,  -5.16,  -5.1,  -5.04,  -4.98,
+  -4.92,  -4.86,  -4.8,  -4.74,  -4.68,  -4.62,  -4.56,  -4.5,  -4.44,
+  -4.38,  -4.32,  -4.26,  -4.2,  -4.14,  -4.08,  -4.02,  -3.96,  -3.9,
+  -3.84,  -3.78,  -3.72,  -3.66,  -3.6,  -3.54,  -3.48,  -3.42,  -3.36,
+  -3.3,  -3.24,  -3.18,  -3.12,  -3.06,  -3,  -2.94,  -2.88,  -2.82,
+  -2.76,  -2.7,  -2.64,  -2.58,  -2.52,  -2.46,  -2.4,  -2.34,  -2.28,
+  -2.22,  -2.16,  -2.1,  -2.04,  -1.98,  -1.92,  -1.86,  -1.8,  -1.74,
+  -1.68,  -1.62,  -1.56,  -1.5,  -1.44,  -1.38,  -1.32,  -1.26,  -1.2,
+  -1.14,  -1.08,  -1.02,  -0.96,  -0.9,  -0.84,  -0.78,  -0.72,  -0.66,
+  -0.6,  -0.54,  -0.48,  -0.42,  -0.36,  -0.3,  -0.24,  -0.18,  -0.12,
+  -0.06,  0,  0.06,  0.12,  0.18,  0.24,  0.3,  0.36,  0.42,  0.48,
+  0.54,  0.6,  0.66,  0.72,  0.78,  0.84,  0.9,  0.96,  1.02,  1.08,
+  1.14,  1.2,  1.26,  1.32,  1.38,  1.44,  1.5,  1.56,  1.62,  1.68,
+  1.74,  1.8,  1.86,  1.92,  1.98,  2.04,  2.1,  2.16,  2.22,  2.28,
+  2.34,  2.4,  2.46,  2.52,  2.58,  2.64,  2.7,  2.76,  2.82,  2.88,
+  2.94,  3,  3.06,  3.12,  3.18,  3.24,  3.3,  3.36,  3.42,  3.48,
+  3.54,  3.6,  3.66,  3.72,  3.78,  3.84,  3.9,  3.96,  4.02,  4.08,
+  4.14,  4.2,  4.26,  4.32,  4.38,  4.44,  4.5,  4.56,  4.62,  4.68,
+  4.74,  4.8,  4.86,  4.92,  4.98,  5.04,  5.1,  5.16,  5.22,  5.28,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>y = (x - xf)^2/(2*(yf - d)) + (yf + d)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [4.5,  4.41045,  4.3218,  4.23405,  4.1472,  4.06125,  3.9762,
+  3.89205,  3.8088,  3.72645,  3.645,  3.56445,  3.4848,  3.40605,
+  3.3282,  3.25125,  3.1752,  3.10005,  3.0258,  2.95245,  2.88,
+  2.80845,  2.7378,  2.66805,  2.5992,  2.53125,  2.4642,  2.39805,
+  2.3328,  2.26845,  2.205,  2.14245,  2.0808,  2.02005,  1.9602,
+  1.90125,  1.8432,  1.78605,  1.7298,  1.67445,  1.62,  1.56645,
+  1.5138,  1.46205,  1.4112,  1.36125,  1.3122,  1.26405,  1.2168,
+  1.17045,  1.125,  1.08045,  1.0368,  0.99405,  0.9522,  0.91125,
+  0.8712,  0.83205,  0.7938,  0.75645,  0.72,  0.68445,  0.6498,
+  0.61605,  0.5832,  0.55125,  0.5202,  0.49005,  0.4608,  0.43245,
+  0.405,  0.37845,  0.3528,  0.32805,  0.3042,  0.28125,  0.2592,
+  0.23805,  0.2178,  0.19845,  0.18,  0.16245,  0.1458,  0.13005,
+  0.1152,  0.10125,  0.0882,  0.07605,  0.0648,  0.05445,  0.045,
+  0.03645,  0.0288,  0.02205,  0.0162,  0.01125,  0.0072,  0.00405,
+  0.0018,  0.00045,  0,  0.00045,  0.0018,  0.00405,  0.0072,  0.01125,
+  0.0162,  0.02205,  0.0288,  0.03645,  0.045,  0.05445,  0.0648,
+  0.07605,  0.0882,  0.10125,  0.1152,  0.13005,  0.1458,  0.16245,
+  0.18,  0.19845,  0.2178,  0.23805,  0.2592,  0.28125,  0.3042,
+  0.32805,  0.3528,  0.37845,  0.405,  0.43245,  0.4608,  0.49005,
+  0.5202,  0.55125,  0.5832,  0.61605,  0.6498,  0.68445,  0.72,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(x, y, color=1)
+>plot2d(xf, yf, >add, >points, color=2)
+>plot2d("d", -6, 6, >add, color=3) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-061.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.10 menentukan persamaan dan menggambar ellips yang diketahui}
+\begin{eulercomment}
+kedua titik fokusnya
+\end{eulercomment}
+\begin{eulerprompt}
+>a = 5; c = 3; b = sqrt(a^2 - c^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  4
+\end{euleroutput}
+\begin{eulerprompt}
+>$ratsimp(x^2/a^2 + y^2/b^2 = 1)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{a^2\,y^2+b^2\,x^2}{a^2\,b^2}=1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>t = linspace(0, 2*pi, 200)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+  0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+  0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+  0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+  0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+  0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+  1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+  1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+  1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+  1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+  2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+  2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+  2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+  2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+  2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+  3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+  3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+  3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+  3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+  4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+   ... ]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(a*cos(t), b*sin(t), color=1)
+>plot2d([-c, c], [0, 0], >add, >points, color=2) ...
+>>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-063.png}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulersubheading{6.11 melakukan berbagai perhitungan geometris, seperti jarak dua}
+\begin{eulercomment}
+titik (panjang ruas garis), luas segitiga, keliling segitiga, luas
+lingkaran, keliling lingkaran, dan sebagainya
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [1, 2]; B = [4, 6]; C = [-2, 5]
+\end{eulerprompt}
+\begin{euleroutput}
+  [-2,  5]
+\end{euleroutput}
+\begin{eulerprompt}
+>jarakAB = norm(B - A)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>sisiA = norm(C - B); sisiB = norm(A - C); sisiC = norm(B - A)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>kelSegitiga = sisiA + sisiB + sisiC
+\end{eulerprompt}
+\begin{euleroutput}
+  15.3254032174
+\end{euleroutput}
+\begin{eulerprompt}
+>luasSegitiga = 0.5*abs((B[1]-A[1])*(C[2]-A[2]) - (C[1]-A[1])*(B[2]-A[2]))
+\end{eulerprompt}
+\begin{euleroutput}
+  10.5
+\end{euleroutput}
+\begin{eulerprompt}
+>r = 3
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+\end{euleroutput}
+\begin{eulerprompt}
+>kelLingkaran = 2*pi*r
+\end{eulerprompt}
+\begin{euleroutput}
+  18.8495559215
+\end{euleroutput}
+\begin{eulerprompt}
+>luasLingkaran = pi*r^2
+\end{eulerprompt}
+\begin{euleroutput}
+  28.2743338823
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}

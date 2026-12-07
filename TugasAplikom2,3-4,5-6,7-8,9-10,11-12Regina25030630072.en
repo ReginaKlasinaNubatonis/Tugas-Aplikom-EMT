@@ -1,0 +1,777 @@
+﻿&expand((x+1)^3)
+&factor(x^2 - 5*x + 6)
+&ratsimp((x^2 - 1) / (x - 1))
+&expand((x+1)^3)
+&factor(x^2 - 5*x + 6)
+&ratsimp((x^2 - 1) / (x - 1))
+&expand((x+1)^3)
+&factor(x^2 - 5*x + 6)
+&ratsimp((x^2 - 1) / (x - 1))
+&expand((x+1)^3)
+&factor(x^2 - 5*x + 6)
+&ratsimp((x^2 - 1) / (x - 1))
+% Regina Klasina Nubatonis
+%% Matematika
+%% 25030630072
+% 
+% * PENGENALAN SOFTWARE MATEMATIKA
+%  ** 1.1 Apa itu software matematika program komputer atau aplikasi
+% digital yang dirancang khusus untuk menganalisis, menyelesaikan,
+% memodelkan, dan memvisualisasikan berbagai persoalan matematika
+%% ** 1.2 Macam-macam software mtk
+%% ada EMT, GeoGebra, Photomath, Mathway, dan sebagainya
+%% ** 1.3 Apa itu Eular Math Toolbox ?
+%% Sebuah perangkat lunak matematika interaktif gratis dan open-source
+% yang menggabungkan fitur komputasi numerik, aljabar simbolik, serta
+% visualisasi grafik.
+%% ** 1.4 Siapa pembuat dan Penggunanya ?
+%% Dikembangkan oleh René Grothmann. Penggunanya meliputi siswa,
+% mahasiswa, guru, dosen, dan peneliti di bidang matematika, sains, dan
+% teknik.
+%% ** 1.5 Kapan software ini dibuat ?
+%% Pertama kali dikembangkan dan dirilis pada tahun 1988 dan terus
+% mendapatkan pembaruan aktif hingga saat ini.
+%% ** 1.6 Darimana asal software ini  ?
+%% Dikembangkan di Jerman dan didistribusikan secara global melalui
+% internet (situs web resmi dan platform SourceForge).
+%% ** 1.7 Mengapa software ini dibuat ?
+%% Untuk menyediakan perangkat bantu matematika yang kuat, interaktif,
+% dan gratis guna memudahkan pengguna (khususnya dalam dunia pendidikan)
+% melakukan eksperimen numerik dan visualisasi tanpa terkendala biaya
+% lisensi perangkat lunak komersial yang mahal.
+%% ** 1.8 Bagaimana cara kerjanya ?
+%% Menggunakan inti sistem numerik berbasis bahasa C/C++ untuk mengelola
+% angka, vektor, dan matriks, serta terintegrasi dengan Maxima untuk
+% menangani operasi aljabar simbolik melalui antarmuka bergaya buku
+% catatan (notebook).
+% 
+% * PENGGUNAAN SOFTWARE EMT UNTUK ALJABAR 
+% ** 2.1 Operasi bentuk aljabar
+>&expand((x+1)^3)
+
+                          3      2
+                         x  + 3 x  + 3 x + 1
+
+>&factor(x^2 - 5*x + 6)
+
+                           (x - 3) (x - 2)
+
+>&ratsimp((x^2 - 1) / (x - 1))
+
+                                x + 1
+
+% ** 2.2 Perhitungan dengan berbagai operasi dan fungsi matematika
+>2 + 3 * 4
+14
+>sqrt(25)
+5
+>sin(pi / 2)
+1
+>log(exp(2))
+2
+% ** 2.3 Perhitungan menggunakan bilangan kompleks
+>z1 = 3 + 4*I
+3+4i
+>z2 = 1 - 2*I
+1-2i
+>hasil = z1 * z2     
+11-2i
+>abs(z1)
+5
+% ** 2.4 Perhitungan menggunakan fungsi buatan sendiri
+%% mendefinisikan fungsi f(x) = x^2 + 3*x + 2
+>function f(x) := x^2 + 3*x + 2
+>f (2)
+12
+>f (0)
+2
+% ** 2.5 Menyelesaikan persamaan dan sistem persamaan
+%% menyeleseikan persamaan kuadrat x^2 + 3*x + 2
+>&solve(x^2 - 5*x + 6 = 0, x)
+
+                            [x = 3, x = 2]
+
+% menyeleseikan sistem persamaan linear 
+>&solve([x + y = 5, x - y = 1], [x, y])
+
+                           [[x = 3, y = 2]]
+
+% ** 2.6 Menyeleseikan pertidaksamaan dan sistem pertidaksamaan
+%% Pertidaksamaan diselesaikan secara analitis atau menggunakan fungsi
+% logika Maxima
+>&fourier_elim([x^2 - 4 < 0], [x])
+
+                                  2
+                   fourier_elim([x  - 4 < 0], [x])
+
+>&solve(x^2 - 4 = 0, x)
+
+                           [x = - 2, x = 2]
+
+% ** 2.7 Manipulasi dan perhitungan matriks dan vektor
+>A = [1, 2; 3, 4]
+            1             2 
+            3             4 
+>B = [5, 6; 7, 8]
+            5             6 
+            7             8 
+>C = A + B
+            6             8 
+           10            12 
+>det(A)
+-2
+>inv(A)
+           -2             1 
+          1.5          -0.5 
+% ** 2.8 Penerapan aljabar untuk masalah sehari-hari
+%% menentukan harga barang dari sistem persamaan belanja
+%% 2 buku + 1 pensil = 8000, 1 buku + 3 pensil = 9000
+>&solve([2*b + p = 8000, b + 3*p = 9000], [b,p])
+
+                        [[b = 3000, p = 2000]]
+
+% * PENGGUNAAN SOFTWARE EMT UNTUK PLOT 2D
+% ** 3.1 Menggambar Grafik Fungsi satu Variabel dalam ekspresi langsung
+>plot2d("x^3 - 3*x", -3, 3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-001.png
+0
+% ** 3.2 Menggambar Grafik Fungsi Satu Variabel yang Rumusnya Disimpan
+% dalam Variabel Ekspresi
+>ekspresi := "x^2 - 4"
+x^2 - 4
+>plot2d(ekspresi, -3, 3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-002.png
+0
+% ** 3.3 Menggambar Grafik Fungsi Satu Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Numerik
+>function f(x) := x^2 * exp(-x^2)
+>plot2d("f(x)", -3, 3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-003.png
+0
+% ** 3.4 Menggambar Grafik Fungsi Satu Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Simbolik
+>function g(x):= sin(x) + cos(x)
+>plot2d("g(x)",-3,3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-004.png
+0
+% ** 3.5 & 3.6 Menggambar Beberapa Kurva Sekaligus dan Menggambar
+% Beberapa Kurva dalam Satu Bidang Koordinat
+>plot2d(["sin(x)","cos(x)"],0,2*pi) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-005.png
+0
+% ** 3.7 Menuliskan Label Sumbu Koordinat, Label Kurva, dan Keterangan
+% Kurva
+>plot2d("sin(x)",0,2*pi,title="Grafik Sinus",xl="Sumbu X",yl="Sumbu Y") ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-006.png
+0
+% ** 3.8 Mengatur Ukuran Gambar, Format (Style), dan Warna Kurva
+>plot2d("x^2",-2,2, color=12, thickness=2, style="--") ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-007.png
+0
+% ** 3.9 Menggambar Sekumpulan Kurva dengan satu Perintah plot2d
+>plot2d("x",-1,1,color=2); plot2d("x^2",-1,1,color=3,>add); plot2d("x^3",-1,1,color=1,>add) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-008.png
+0
+% ** 3.10 Membuat Gambar Kurva yang Bersifat Interaktif
+>a=1
+1
+>plot2d("sin(a*x)",0,2*pi) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-009.png
+0
+% ** 3.11 Menggambar Kurva Fungsi Parametrik
+>t=linspace(0,2*pi,100); plot2d(sin(t),cos(t),a=0,b=2*pi) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-010.png
+0
+% ** 3.12 Menggambar Kurva Fungsi Implisit
+>plot2d("x^2+y^2-4",r=2,level=0) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-011.png
+0
+% ** 3.13 Menggambar Kurva Fungsi Kompleks
+>t=linspace(0,2*pi,200); z=exp(1i*t); plot2d(exp(z),a=0,b=3,c=-1.5,d=1.5) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-012.png
+0
+% ** 3.14 Menggambar Daerah yang Dibatasi oleh Beberapa Kurva
+>plot2d("x",0,1,color=2,thickness=2)
+>plot2d("x^2",0,1,color=3,thickness=2,>add)
+>plot2d("max(x^2,x)",0,1,>filled,fillcolor=14,>add) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-013.png
+0
+% ** 3.15 Menggambar Segi banyak
+>x=[0,2,3,1,0]; y=[0,0,2,3,0]; plot2d(x,y,a=-1,b=4,c=-1,d=4,color=2,thickness=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-014.png
+0
+% * PENGGUNAAN SOFTWARE EMT UNTUK PLOT 3D 
+% ** 4.1 Menggambar Grafik Fungsi Dua Variabel dalam Bentuk Ekspresi
+% Langsung
+>plot3d("x^2 + y^2", -2, 2, -2, 2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-015.png
+0
+% ** 4.2 Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan
+% dalam Variabel Ekspresi
+>eksp3d := "sin(x)*cos(y)"; plot3d(eksp3d, -pi, pi, -pi, pi) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-016.png
+0
+% ** 4.3 Menggambar Grafik Fungsi Dua Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Numerik
+>function f3(x,y) := x^2 - y^2; plot3d("f3", -2, 2, -2, 2)
+% ** 4.4 Menggambar Grafik Fungsi Dua Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Simbolik
+>g3 &= cos(sqrt(x^2+y^2)); plot3d(g3, -3, 3, -3, 3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-017.png
+0
+% ** 4.5 Menggambar Data $x$, $y$, $z$ pada ruang Tiga Dimensi (3D)
+>x=linspace(-2,2,20); y=linspace(-2,2,20); X=ones(size(y)).*x'; Y=y.*ones(size(x))'; Z=X.^2+Y.^2; plot3d(X,Y,Z,>points) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-018.png
+0
+% ** 4.6 Membuat Gambar Grafik Tiga Dimensi (3D) yang Bersifat
+% Interaktif dan animasi grafik 3D
+>for phi=0 to 360 step 30; plot3d("x^2+y^2",-2,2,-2,2,angle=phi*pi/180); wait(100); end;
+>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-019.png
+% ** 4.7 Menggambar Fungsi Parametrik Tiga Dimensi (3D)
+>t=linspace(0,4*pi,200); plot3d(cos(t),sin(t),t/(2*pi),>points) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-020.png
+0
+% ** 4.8 Menggambar Fungsi Implisit Tiga Dimensi (3D)
+>t=linspace(0,pi,40)'; phi=linspace(0,2*pi,40); plot3d(2*sin(t).*cos(phi),2*sin(t).*sin(phi),2*cos(t).*ones(size(phi))) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-021.png
+0
+% ** 4.9 Menggambar Titik pada ruang Tiga Dimensi (3D)
+>plot3d([0,1,-1],[0,1,1],[0,2,1],>points,color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-022.png
+0
+% ** 4.10 Mengatur tampilan, warna dan sudut pandang gambar permukaan
+% Tiga Dimensi (3D)
+>plot3d("sin(sqrt(x^2+y^2))",-5,5,-5,5,angle=45°,height=30°,>hue) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-023.png
+0
+% ** 4.11 Menampilkan kontur dan bidang kontur permukaan Tiga Dimensi
+% (3D)
+>plot3d("x^2+y^2",-2,2,-2,2,>contour) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-024.png
+0
+% ** 4.12 Menggambar Grafik Tiga Dimensi dalam modus anaglif
+>plot3d("x^2+y^2",-2,2,-2,2,>anaglyph) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-025.png
+0
+% ** 4.13 Menggambar Diagram Batang Tiga Dimensi
+>A=[1,2,3; 2,4,1; 3,1,2]; plot3d(A, >bar) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-026.png
+0
+% ** 4.14 Menggambar Permukaan Benda Putar
+>t=linspace(0,pi,50)'; phi=linspace(0,2*pi,50); r=sin(t)+1.5; plot3d(r.*cos(phi),r.*sin(phi),t.*ones(size(phi))) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-027.png
+0
+% ** 4.15 Menggambar Grafik 3D dengan Povray di EMT
+>load "povray"
+Functions to generate Povray files for the open Raytracer. 
+>povstart(-2,2); povsphere([0,0,0],1,povlook(red)); povend();
+exec:
+    return _exec(program,param,dir,print,hidden,wait);
+povray:
+    exec(program,params,defaulthome);
+Try "trace errors" to inspect local variables after errors.
+povend:
+    povray(file,w,h,aspect,exit); 
+% * MENGGUNAKAN EMT UNTUK KALKULUS
+% ** 5.1 Fungsi (fungsi aljabar, trigonometri, eksponensial, logaritma,
+% komposisi fungsi): definisi, kurva, dan sifat-sifatnya;
+>function f(x) := x^2 + 1
+>function g(x) := sin(x)
+>function h(x) := exp(x)
+>function k(x) := log(x)
+>f(2); g(pi/2); h(1); k(E); f(g(1))
+1.70807341827
+>plot2d("f(x)", -2, 2); plot2d("g(x)", 0, 2*pi, >add, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-028.png
+0
+% ** 5.2 Limit Fungsi (mencakup semua jenis fungsi di atas): definisi
+% limit kiri, limit kanan, limit, visualisasi limit
+>$limit((sin(x))/x, x, 0)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-029.png
+% // latex: 1
+>$limit(1/x, x, 0, minus); $limit(1/x, x, 0, plus)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-030.png
+% // latex: \infty 
+>x=0.1; (sin(x))/x
+0.998334166468
+>plot2d("(sin(x))/x", -pi, pi) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-031.png
+0
+% ** 5.3 Turunan Fungsi (mencakup semua jenis fungsi di atas): definisi,
+% visualisasi dan kurva fungsi turunan, sifat-sifat, dan aplikasinya
+>$diff(x^3 - 3*x, x)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-032.png
+% // latex: 3\,x^2-3
+>function p(x) := x^3 - 3*x
+>diff("p(x)", 1)
+0
+>function dp(x) := 3*x^2 - 3
+>plot2d("p(x)", -2.5, 2.5)
+>plot2d("dp(x)", -2.5, 2.5, >add, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-033.png
+0
+% ** 5.4 Integral Tak Tentu (mencakup semua jenis fungsi di atas):
+% definisi, kurva fungsi antiderivatif, sifat-sifat, dan rumus-rumus
+% integral tak tentu
+>$integrate(x^2 + cos(x), x)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-034.png
+% // latex: \sin x+\frac{x^3}{3}
+>$integrate(exp(2*x), x)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-035.png
+% // latex: \frac{e^{2\,x}}{2}
+>plot2d("x^3/3 + sin(x)", -3, 3, color=1); plot2d("x^3/3 + sin(x) + 1", -3, 3, >add, color=2); plot2d("x^3/3 + sin(x) - 1", -3, 3, >add, color=3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-036.png
+0
+% ** 5.5 Integral Tentu (mencakup semua jenis fungsi di atas): definisi,
+% visualisasi, sifat-sifat, dan aplikasi integral tentu
+>$integrate(x^2, x, 0, 2)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-037.png
+% // latex: \frac{8}{3}
+>integrate("x^2", 0, 2)
+2.66666666667
+>plot2d("x^2", 0, 2, >filled, fillcolor=14) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-038.png
+0
+% ** 5.6 Barisan dan Deret: definisi, visualisasi, rumus deret
+% berhingga, rumus deret tak hinga, limit barisan, kekonvergenan barisan
+% dan deret, dan aplikasinya
+>n=1:20; a=1./n; plot2d(n, a, >points, color=2)
+>$limit(1/n, n, inf)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-039.png
+% // latex: 0
+>s=sum(1./(2^(1:15))); s
+0.999969482422
+>$sum(1/2^k, k, 1, inf)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-040.png
+% // latex: \sum_{k=1}^{\infty }{\frac{1}{2^{k}}}
+% ** 5.7 Fungsi multivariabel: definisi, grafik, turunan, integral, dan
+% aplikasinya
+>function zf(x,y) := x^2 + y^2; plot3d("zf", -2, 2, -2, 2)
+>$diff(x^2*y + sin(y), x); $diff(x^2*y + sin(y), y)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-041.png
+% // latex: \cos y+x^2
+>$integrate(integrate(x^2 + y^2, x, 0, 1), y, 0, 1)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-042.png
+% // latex: \frac{2}{3}
+% * MENGGUNAKAN EMT UNTUK GEOMETRI 
+% ** 6.1 & 6.2 memanggil program geometry.e untuk menggunakan
+% perintah-perintah/fungsi-fungsi geometri & mengatur luas bidang
+% koordinat untuk menggambar objek-objek geometri
+>load "geometry"
+Numerical and symbolic geometry.
+>setplot(-5, 5, -5, 5); aspect(1)
+% ** 6.3 menggambar titik, ruas garis, garis, segi banyak, lingkaran,
+% ellips, parabola, hiperbola, dan objek-objek geometri lainnya
+>A = [1, 2]; B = [4, 5]
+[4,  5]
+>plot2d([A[1], B[1]], [A[2], B[2]], >points, color=1)
+>plot2d([A[1], B[1]], [A[2], B[2]], >add, color=2)
+>t = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>plot2d(1 + 3*cos(t), 2 + 3*sin(t), >add, color=3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-043.png
+0
+% ** 6.4 menentukan titik tengah suatu ruas garis, titik potong dua
+% garis, titik potong garis dan lingkaran, titik potong dua lingkaran
+% 
+% Titik tengah garis
+>A = [-2, -1]; B = [4, 3]
+[4,  3]
+>M = (A + B)/2
+[1,  1]
+>plot2d([A[1], B[1]], [A[2], B[2]], >points, color=1)
+>plot2d([A[1], B[1]], [A[2], B[2]], >add, color=1)
+>plot2d(M[1], M[2], >add, >points, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-044.png
+0
+% titik potong dua garis
+>$solve([y = 2*x - 1, y = -x + 5], [x, y])
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-045.png
+% // latex: \left[ \left[ x=2 , y=3 \right]  \right] 
+% titik potong garis dan lingkaran
+>$solve([y = x + 1, x^2 + y^2 = 13], [x, y])
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-046.png
+% // latex: \left[ \left[ x=2 , y=3 \right]  , \left[ x=-3 , y=-2 \right]    \right] 
+% titik potong dua lingkaran
+>$solve([x^2 + y^2 = 25, (x - 4)^2 + y^2 = 9], [x, y])
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-047.png
+% // latex: \left[ \left[ x=4 , y=3 \right]  , \left[ x=4 , y=-3 \right]    \right] 
+% ** 6.5 menentukan persamaan garis yang melalui dua titik, garis sumbu
+% suatu ruas garis, garis bagi sudut, garis berat, dll
+% 
+% persamaan garis melalui dua titik
+>A = [-2, -1]; B = [4, 3]
+[4,  3]
+>m = (B[2] - A[2])/(B[1] - A[1])
+0.666666666667
+>plot2d("A[2] + m*(x - A[1])", -5, 5, color=1) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-048.png
+0
+>$ratsimp(y - A[2] = ((B[2] - A[2])/(B[1] - A[1]))*(x - A[1]))
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-049.png
+% // latex: y-A_{2}=\frac{\left(B_{2}-A_{2}\right)\,x-A_{1}\,B_{2}+A_{1}\,A_{2}  }{B_{1}-A_{1}}
+% garis sumbu ruas garis
+>M = (A + B)/2
+[1,  1]
+>m = (B[2] - A[2])/(B[1] - A[1])
+0.666666666667
+>msumbu = -1/m
+-1.5
+>plot2d([A[1], B[1]], [A[2], B[2]], color=1)
+>plot2d("M[2] + msumbu*(x - M[1])", -5, 5, >add, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-050.png
+0
+% garis berat segitiga
+>A = [-3, -1]; B = [3, -1]; C = [0, 4]
+[0,  4]
+>MAB = (A + B)/2
+[0,  -1]
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d([C[1], MAB[1]], [C[2], MAB[2]], >add, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-051.png
+0
+% garis bagi sudut
+>P = [0, 0]; U = [4, 0]; V = [0, 4]
+[0,  4]
+>u = (U - P)/norm(U - P)
+[1,  0]
+>v = (V - P)/norm(V - P)
+[0,  1]
+>d = u + v
+[1,  1]
+>t = linspace(0, 5, 50)
+[0,  0.1,  0.2,  0.3,  0.4,  0.5,  0.6,  0.7,  0.8,  0.9,  1,  1.1,
+1.2,  1.3,  1.4,  1.5,  1.6,  1.7,  1.8,  1.9,  2,  2.1,  2.2,  2.3,
+2.4,  2.5,  2.6,  2.7,  2.8,  2.9,  3,  3.1,  3.2,  3.3,  3.4,  3.5,
+3.6,  3.7,  3.8,  3.9,  4,  4.1,  4.2,  4.3,  4.4,  4.5,  4.6,  4.7,
+4.8,  4.9,  5]
+>plot2d([P[1], U[1]], [P[2], U[2]], color=1)
+>plot2d([P[1], V[1]], [P[2], V[2]], >add, color=1)
+>plot2d(P[1] + t*d[1], P[2] + t*d[2], >add, color=3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-052.png
+0
+% ** 6.6 menentukan titik pusat dan jari-jari suatu lingkaran
+>A = -4; B = 6; C = -12
+-12
+>a = -A/2; b = -B/2
+-3
+>r = sqrt(a^2 + b^2 - C)
+5
+>pusat = [a, b]
+[2,  -3]
+>th = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>plot2d(a + r*cos(th), b + r*sin(th), color=1)
+>plot2d(a, b, >add, >points, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-053.png
+0
+% ** 6.7 menentukan persamaan lingkaran yang melalui tiga titik
+>$sol: solve([( -2 - a)^2 + (1 - b)^2 = r^2, (2 - a)^2 + (3 - b)^2 = r^2, (4 - a)^2 + (-1 - b)^2 = r^2], [a, b, r])
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-054.png
+% // latex: \left[ \left[ a=1 , b=0 , r=-\sqrt{10} \right]  , \left[ a=1 , b=0   , r=\sqrt{10} \right]  \right] 
+% Gambar
+>a = 1; b = 0; r = sqrt(10)
+3.16227766017
+>th = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>plot2d(a + r*cos(th), b + r*sin(th), color=1)
+>plot2d([-2, 2, 4], [1, 3, -1], >add, >points, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-055.png
+0
+% ** 6.8 menentukan titik pusat dan jari-jari lingkaran luar dan
+% lingkaran dalam suatu segitiga
+% 
+% lingkaran luar segitiga
+>A = [-3, -1]; B = [3, -1]; C = [0, 4]
+[0,  4]
+>MAB = (A + B)/2; MBC = (B + C)/2
+[1.5,  1.5]
+>mAB = (B[2] - A[2])/(B[1] - A[1])
+0
+>mBC = (C[2] - B[2])/(C[1] - B[1])
+-1.66666666667
+> mSumbuBC = -1/mBC
+0.6
+>$solve([x = MAB[1], y = MBC[2] + mSumbuBC*(x - MBC[1])], [x, y])
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-056.png
+% // latex: \left[ \left[ x={\it MAB}_{1} , y=-{\it MBC}_{1}\,{\it mSumbuBC}+  {\it MAB}_{1}\,{\it mSumbuBC}+{\it MBC}_{2} \right]  \right] 
+% gambar 
+>O = [0, 1.3]; rLuar = norm(A - O)
+3.78021163429
+>th = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>th = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d(O[1] + rLuar*cos(th), O[2] + rLuar*sin(th), >add, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-057.png
+0
+% lingkaran dalam segitiga
+>a = norm(C - B); b = norm(A - C); c = norm(B - A)
+6
+>luas = 0.5*abs((B[1]-A[1])*(C[2]-A[2]) - (C[1]-A[1])*(B[2]-A[2]))
+15
+>I = (a*A + b*B + c*C)/(a + b + c)
+[0,  0.698571]
+>rDalam = 2*luas/(a + b + c)
+1.69857113691
+>plot2d([A[1], B[1], C[1], A[1]], [A[2], B[2], C[2], A[2]], color=1)
+>plot2d(I[1] + rDalam*cos(th), I[2] + rDalam*sin(th), >add, color=3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-058.png
+0
+% ** 6.9 menentukan persamaan dan menggambar parabola yang ditentukkan
+% titik fokus dan garis arahnya
+>xf = 0; yf = 2; d = -2
+-2
+>$ratsimp((x - xf)^2 + (y - yf)^2 = (y - d)^2)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-059.png
+% // latex: {\it yf}^2-2\,y\,{\it yf}+y^2+{\it xf}^2-2\,x\,{\it xf}+x^2=y^2-2\,  d\,y+d^2
+>$solve(%, y)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-060.png
+% // latex: \left[ y=\frac{{\it yf}^2+{\it xf}^2-2\,x\,{\it xf}+x^2-d^2}{2\,  {\it yf}-2\,d} \right] 
+>x = linspace(-6, 6, 200)
+[-6,  -5.94,  -5.88,  -5.82,  -5.76,  -5.7,  -5.64,  -5.58,  -5.52,
+-5.46,  -5.4,  -5.34,  -5.28,  -5.22,  -5.16,  -5.1,  -5.04,  -4.98,
+-4.92,  -4.86,  -4.8,  -4.74,  -4.68,  -4.62,  -4.56,  -4.5,  -4.44,
+-4.38,  -4.32,  -4.26,  -4.2,  -4.14,  -4.08,  -4.02,  -3.96,  -3.9,
+-3.84,  -3.78,  -3.72,  -3.66,  -3.6,  -3.54,  -3.48,  -3.42,  -3.36,
+-3.3,  -3.24,  -3.18,  -3.12,  -3.06,  -3,  -2.94,  -2.88,  -2.82,
+-2.76,  -2.7,  -2.64,  -2.58,  -2.52,  -2.46,  -2.4,  -2.34,  -2.28,
+-2.22,  -2.16,  -2.1,  -2.04,  -1.98,  -1.92,  -1.86,  -1.8,  -1.74,
+-1.68,  -1.62,  -1.56,  -1.5,  -1.44,  -1.38,  -1.32,  -1.26,  -1.2,
+-1.14,  -1.08,  -1.02,  -0.96,  -0.9,  -0.84,  -0.78,  -0.72,  -0.66,
+-0.6,  -0.54,  -0.48,  -0.42,  -0.36,  -0.3,  -0.24,  -0.18,  -0.12,
+-0.06,  0,  0.06,  0.12,  0.18,  0.24,  0.3,  0.36,  0.42,  0.48,
+0.54,  0.6,  0.66,  0.72,  0.78,  0.84,  0.9,  0.96,  1.02,  1.08,
+1.14,  1.2,  1.26,  1.32,  1.38,  1.44,  1.5,  1.56,  1.62,  1.68,
+1.74,  1.8,  1.86,  1.92,  1.98,  2.04,  2.1,  2.16,  2.22,  2.28,
+2.34,  2.4,  2.46,  2.52,  2.58,  2.64,  2.7,  2.76,  2.82,  2.88,
+2.94,  3,  3.06,  3.12,  3.18,  3.24,  3.3,  3.36,  3.42,  3.48,
+3.54,  3.6,  3.66,  3.72,  3.78,  3.84,  3.9,  3.96,  4.02,  4.08,
+4.14,  4.2,  4.26,  4.32,  4.38,  4.44,  4.5,  4.56,  4.62,  4.68,
+4.74,  4.8,  4.86,  4.92,  4.98,  5.04,  5.1,  5.16,  5.22,  5.28,
+ ... ]
+>y = (x - xf)^2/(2*(yf - d)) + (yf + d)/2
+[4.5,  4.41045,  4.3218,  4.23405,  4.1472,  4.06125,  3.9762,
+3.89205,  3.8088,  3.72645,  3.645,  3.56445,  3.4848,  3.40605,
+3.3282,  3.25125,  3.1752,  3.10005,  3.0258,  2.95245,  2.88,
+2.80845,  2.7378,  2.66805,  2.5992,  2.53125,  2.4642,  2.39805,
+2.3328,  2.26845,  2.205,  2.14245,  2.0808,  2.02005,  1.9602,
+1.90125,  1.8432,  1.78605,  1.7298,  1.67445,  1.62,  1.56645,
+1.5138,  1.46205,  1.4112,  1.36125,  1.3122,  1.26405,  1.2168,
+1.17045,  1.125,  1.08045,  1.0368,  0.99405,  0.9522,  0.91125,
+0.8712,  0.83205,  0.7938,  0.75645,  0.72,  0.68445,  0.6498,
+0.61605,  0.5832,  0.55125,  0.5202,  0.49005,  0.4608,  0.43245,
+0.405,  0.37845,  0.3528,  0.32805,  0.3042,  0.28125,  0.2592,
+0.23805,  0.2178,  0.19845,  0.18,  0.16245,  0.1458,  0.13005,
+0.1152,  0.10125,  0.0882,  0.07605,  0.0648,  0.05445,  0.045,
+0.03645,  0.0288,  0.02205,  0.0162,  0.01125,  0.0072,  0.00405,
+0.0018,  0.00045,  0,  0.00045,  0.0018,  0.00405,  0.0072,  0.01125,
+0.0162,  0.02205,  0.0288,  0.03645,  0.045,  0.05445,  0.0648,
+0.07605,  0.0882,  0.10125,  0.1152,  0.13005,  0.1458,  0.16245,
+0.18,  0.19845,  0.2178,  0.23805,  0.2592,  0.28125,  0.3042,
+0.32805,  0.3528,  0.37845,  0.405,  0.43245,  0.4608,  0.49005,
+0.5202,  0.55125,  0.5832,  0.61605,  0.6498,  0.68445,  0.72,
+ ... ]
+>plot2d(x, y, color=1)
+>plot2d(xf, yf, >add, >points, color=2)
+>plot2d("d", -6, 6, >add, color=3) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-061.png
+0
+% ** 6.10 menentukan persamaan dan menggambar ellips yang diketahui
+% kedua titik fokusnya
+>a = 5; c = 3; b = sqrt(a^2 - c^2)
+4
+>$ratsimp(x^2/a^2 + y^2/b^2 = 1)
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-062.png
+% // latex: \frac{a^2\,y^2+b^2\,x^2}{a^2\,b^2}=1
+>t = linspace(0, 2*pi, 200)
+[0,  0.0314159,  0.0628319,  0.0942478,  0.125664,  0.15708,  0.188496,
+0.219911,  0.251327,  0.282743,  0.314159,  0.345575,  0.376991,
+0.408407,  0.439823,  0.471239,  0.502655,  0.534071,  0.565487,
+0.596903,  0.628319,  0.659734,  0.69115,  0.722566,  0.753982,
+0.785398,  0.816814,  0.84823,  0.879646,  0.911062,  0.942478,
+0.973894,  1.00531,  1.03673,  1.06814,  1.09956,  1.13097,  1.16239,
+1.19381,  1.22522,  1.25664,  1.28805,  1.31947,  1.35088,  1.3823,
+1.41372,  1.44513,  1.47655,  1.50796,  1.53938,  1.5708,  1.60221,
+1.63363,  1.66504,  1.69646,  1.72788,  1.75929,  1.79071,  1.82212,
+1.85354,  1.88496,  1.91637,  1.94779,  1.9792,  2.01062,  2.04204,
+2.07345,  2.10487,  2.13628,  2.1677,  2.19911,  2.23053,  2.26195,
+2.29336,  2.32478,  2.35619,  2.38761,  2.41903,  2.45044,  2.48186,
+2.51327,  2.54469,  2.57611,  2.60752,  2.63894,  2.67035,  2.70177,
+2.73319,  2.7646,  2.79602,  2.82743,  2.85885,  2.89027,  2.92168,
+2.9531,  2.98451,  3.01593,  3.04734,  3.07876,  3.11018,  3.14159,
+3.17301,  3.20442,  3.23584,  3.26726,  3.29867,  3.33009,  3.3615,
+3.39292,  3.42434,  3.45575,  3.48717,  3.51858,  3.55,  3.58142,
+3.61283,  3.64425,  3.67566,  3.70708,  3.7385,  3.76991,  3.80133,
+3.83274,  3.86416,  3.89557,  3.92699,  3.95841,  3.98982,  4.02124,
+4.05265,  4.08407,  4.11549,  4.1469,  4.17832,  4.20973,  4.24115,
+ ... ]
+>plot2d(a*cos(t), b*sin(t), color=1)
+>plot2d([-c, c], [0, 0], >add, >points, color=2) ...
+>>insimg
+ %image% TugasAplikom2,3-4,5-6,7-8,9-10,11-12Regina25030630072-063.png
+0
+% ** 6.11 melakukan berbagai perhitungan geometris, seperti jarak dua
+% titik (panjang ruas garis), luas segitiga, keliling segitiga, luas
+% lingkaran, keliling lingkaran, dan sebagainya
+>A = [1, 2]; B = [4, 6]; C = [-2, 5]
+[-2,  5]
+>jarakAB = norm(B - A)
+5
+>sisiA = norm(C - B); sisiB = norm(A - C); sisiC = norm(B - A)
+5
+>kelSegitiga = sisiA + sisiB + sisiC
+15.3254032174
+>luasSegitiga = 0.5*abs((B[1]-A[1])*(C[2]-A[2]) - (C[1]-A[1])*(B[2]-A[2]))
+10.5
+>r = 3
+3
+>kelLingkaran = 2*pi*r
+18.8495559215
+>luasLingkaran = pi*r^2
+28.2743338823
+>
