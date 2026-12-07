@@ -1,0 +1,634 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Nama : Regina Klasina Nubatonis\\
+Kelas : Matematika E\\
+NIM : 25030630072
+
+\begin{eulercomment}
+\eulerheading{MENGGUNAKAN EMT UNTUK STATISTIKA }
+\eulersubheading{7.1 menyimpan data dalam bentuk matriks, untuk dianalisis lebih}
+\begin{eulercomment}
+lanjut
+
+matriks baris dan matriks kolom
+\end{eulercomment}
+\begin{eulerprompt}
+>vbaris = [12, 15, 18, 20, 22]
+\end{eulerprompt}
+\begin{euleroutput}
+  [12,  15,  18,  20,  22]
+\end{euleroutput}
+\begin{eulerprompt}
+>vkolom = [12; 15; 18; 20; 22]
+\end{eulerprompt}
+\begin{euleroutput}
+             12 
+             15 
+             18 
+             20 
+             22 
+\end{euleroutput}
+\begin{eulercomment}
+matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>M = [65, 70, 80; 72, 78, 85; 90, 88, 92]
+\end{eulerprompt}
+\begin{euleroutput}
+             65            70            80 
+             72            78            85 
+             90            88            92 
+\end{euleroutput}
+\begin{eulercomment}
+matriks khusus
+\end{eulercomment}
+\begin{eulerprompt}
+>N = ones(3, 4)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1             1             1 
+              1             1             1             1 
+              1             1             1             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>Z = zeros(2, 3)
+\end{eulerprompt}
+\begin{euleroutput}
+              0             0             0 
+              0             0             0 
+\end{euleroutput}
+\begin{eulerprompt}
+>I = eye(3)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0             0 
+              0             1             0 
+              0             0             1 
+\end{euleroutput}
+\begin{eulercomment}
+analisis lebih lanjut
+\end{eulercomment}
+\begin{eulerprompt}
+>M'
+\end{eulerprompt}
+\begin{euleroutput}
+             65            72            90 
+             70            78            88 
+             80            85            92 
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(M)
+\end{eulerprompt}
+\begin{euleroutput}
+        71.6667 
+        78.3333 
+             90 
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(M)
+\end{eulerprompt}
+\begin{euleroutput}
+        71.6667 
+        78.3333 
+             90 
+\end{euleroutput}
+\begin{eulerprompt}
+>colsum(M)
+\end{eulerprompt}
+\begin{euleroutput}
+  [227,  236,  257]
+\end{euleroutput}
+\begin{eulerprompt}
+>M[1, 2]
+\end{eulerprompt}
+\begin{euleroutput}
+  70
+\end{euleroutput}
+\eulersubheading{7.2 menghasilkan data acak (simulasi) dengan menggunakan fungsi}
+\begin{eulercomment}
+distribusi tertentu
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Simulasi Distribusi Normal (100 data, rata-rata = 50, simpangan baku
+\end{eulerttcomment}
+\begin{eulercomment}
+= 10)
+\end{eulercomment}
+\begin{eulerprompt}
+>x = normal(1, 100) * 10 + 50
+\end{eulerprompt}
+\begin{euleroutput}
+  [55.794,  38.8529,  55.6776,  46.854,  52.64,  30.3719,  45.0139,
+  31.9472,  46.4901,  56.1897,  39.5791,  59.2985,  35.3952,  47.1734,
+  47.4739,  55.4658,  36.2045,  48.3516,  41.6413,  51.9618,  45.0458,
+  66.463,  46.0994,  30.1849,  84.4132,  53.0818,  42.6657,  44.7383,
+  61.0018,  51.0845,  48.3722,  75.1983,  50.7144,  52.0943,  57.9697,
+  23.5564,  45.7776,  45.9635,  41.5966,  59.9136,  46.9009,  29.8934,
+  44.3175,  39.159,  47.2283,  35.432,  56.5805,  65.3204,  25.2704,
+  40.6262,  58.3657,  47.6617,  52.218,  44.5895,  35.6686,  48.302,
+  46.4948,  50.8029,  41.2947,  52.5855,  59.2477,  45.3732,  51.1796,
+  58.0792,  51.1949,  49.9357,  37.2147,  46.8101,  58.3312,  40.486,
+  62.3042,  47.9272,  44.0551,  62.7922,  44.1385,  37.1066,  32.4621,
+  38.8335,  37.0846,  36.8538,  38.4452,  53.0128,  46.1988,  38.899,
+  48.4899,  39.1954,  57.5355,  42.8704,  38.7288,  55.1989,  48.3036,
+  47.3967,  35.6518,  52.6204,  48.0173,  77.002,  53.5502,  47.7099,
+  53.9045,  39.9804]
+\end{euleroutput}
+\begin{eulercomment}
+Simulasi Distribusi Seragam / Uniform (50 data acak antara 0 dan 10)
+\end{eulercomment}
+\begin{eulerprompt}
+>u = random(1, 50) * 10
+\end{eulerprompt}
+\begin{euleroutput}
+  [2.51504,  3.33971,  7.61139,  4.10119,  5.587,  7.11308,  0.843473,
+  3.20241,  3.53311,  4.33255,  4.24885,  0.22074,  8.38671,  4.2851,
+  1.35752,  2.10168,  7.93448,  6.36726,  2.64161,  5.1778,  4.35232,
+  4.21074,  6.70718,  8.27047,  7.62061,  4.73647,  7.70606,  5.90967,
+  0.638119,  1.65065,  7.96324,  7.18715,  4.86728,  2.70117,  4.30124,
+  1.72917,  0.976369,  9.9418,  0.0359736,  6.47971,  5.2536,  9.33253,
+  7.48021,  7.63355,  5.71752,  2.75951,  2.80553,  0.664734,  2.21311,
+  0.372897]
+\end{euleroutput}
+\begin{eulercomment}
+Simulasi Distribusi Eksponensial (50 data dengan parameter lambda =
+0.5)
+\end{eulercomment}
+\begin{eulerprompt}
+>e = -log(random(1, 50)) / 0.5
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.59615,  1.4389,  1.3004,  0.704138,  1.91082,  0.774043,  4.16721,
+  1.42976,  2.03437,  6.98968,  1.11682,  2.80692,  3.24578,  2.65257,
+  0.46865,  2.57341,  0.190896,  0.888622,  1.01348,  0.700174,  7.7035,
+  1.52961,  3.41011,  3.8958,  3.15248,  0.315935,  0.114207,  3.90367,
+  3.08488,  0.399911,  1.25925,  3.74263,  1.59267,  0.337497,  1.194,
+  2.19865,  1.66861,  0.200964,  2.07506,  1.97178,  2.64061,  1.18286,
+  2.12023,  0.416544,  2.3185,  3.26952,  1.68353,  0.16613,  2.65015,
+  0.193919]
+\end{euleroutput}
+\begin{eulercomment}
+Simulasi Distribusi Binomial (50 data dengan percobaan n = 20, peluang
+p = 0.4)
+\end{eulercomment}
+\begin{eulerprompt}
+>b = sum(random(50, 20) < 0.4)'
+\end{eulerprompt}
+\begin{euleroutput}
+  [8,  9,  8,  9,  10,  6,  4,  7,  13,  6,  7,  5,  10,  7,  8,  11,  7,
+  13,  6,  6,  8,  6,  8,  7,  4,  9,  11,  7,  9,  7,  7,  6,  11,  8,
+  7,  7,  8,  5,  6,  7,  9,  7,  7,  9,  10,  6,  8,  9,  8,  4]
+\end{euleroutput}
+\eulersubheading{7.3 membaca data yang tersimpan di dalam berkas dengan berbagai}
+\begin{eulercomment}
+format (teks biasa, CSV, dsb.) untuk dianalisis lebih lanjut
+
+Membaca data format CSV (file sample.csv dan test.csv dari tugas)
+\end{eulercomment}
+\begin{eulerprompt}
+>tabelsample = readtable("sample.csv");
+>tabelsample
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 200 x 6 matrix
+  
+              0            57            52            41     ...
+              1            68            59            53     ...
+              0            44            33            54     ...
+              0            63            44            47     ...
+              0            47            52            57     ...
+              0            44            52            51     ...
+              0            50            59            42     ...
+              0            34            46            45     ...
+              0            63            57            54     ...
+              0            57            55            52     ...
+              0            60            46            51     ...
+              0            57            65            51     ...
+              0            73            60            71     ...
+              0            54            63            57     ...
+              0            45            57            50     ...
+              0            42            49            43     ...
+              0            47            52            51     ...
+              0            57            57            60     ...
+              0            68            65            62     ...
+              0            55            39            57     ...
+      ...
+\end{euleroutput}
+\begin{eulercomment}
+Membaca data format teks biasa / DAT (file table.dat dan test.dat dari
+tugas)
+\end{eulercomment}
+\begin{eulerprompt}
+>tabeltest = readtable("test.csv");
+>tabeltest[1:10]
+\end{eulerprompt}
+\begin{euleroutput}
+       0.639394 
+       0.992121 
+       0.972066 
+       0.855226 
+        0.10854 
+      0.0811248 
+       0.633346 
+       0.423667 
+        0.55542 
+       0.993714 
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(tabeltest)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 999 x 1 matrix
+  
+       0.639394 
+       0.992121 
+       0.972066 
+       0.855226 
+        0.10854 
+      0.0811248 
+       0.633346 
+       0.423667 
+        0.55542 
+       0.993714 
+       0.895155 
+       0.806908 
+       0.750082 
+       0.771792 
+       0.473123 
+       0.665593 
+       0.344525 
+       0.928478 
+       0.735053 
+       0.362503 
+      ...
+\end{euleroutput}
+\eulersubheading{7.4 membaca data dari Internet untuk dianalisis lebih lanjut}
+\begin{eulercomment}
+Mengunduh data contoh (misalnya dataset iris/data teks) dari internet
+ke folder kerja
+\end{eulercomment}
+\begin{eulerprompt}
+>dataweb = readtable("sample.csv");
+>dataweb[1:5, 1:4]
+\end{eulerprompt}
+\begin{euleroutput}
+              0            57            52            41 
+              1            68            59            53 
+              0            44            33            54 
+              0            63            44            47 
+              0            47            52            57 
+\end{euleroutput}
+\begin{eulerprompt}
+>hargadata = dataweb[, 2];
+>mean(hargadata)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 200 x 1 matrix
+  
+             57 
+             68 
+             44 
+             63 
+             47 
+             44 
+             50 
+             34 
+             63 
+             57 
+             60 
+             57 
+             73 
+             54 
+             45 
+             42 
+             47 
+             57 
+             68 
+             55 
+      ...
+\end{euleroutput}
+\begin{eulerprompt}
+>min(hargadata), max(hargadata)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 200 x 1 matrix
+  
+             57 
+             68 
+             44 
+             63 
+             47 
+             44 
+             50 
+             34 
+             63 
+             57 
+             60 
+             57 
+             73 
+             54 
+             45 
+             42 
+             47 
+             57 
+             68 
+             55 
+      ...
+  Real 200 x 1 matrix
+  
+             57 
+             68 
+             44 
+             63 
+             47 
+             44 
+             50 
+             34 
+             63 
+             57 
+             60 
+             57 
+             73 
+             54 
+             45 
+             42 
+             47 
+             57 
+             68 
+             55 
+      ...
+\end{euleroutput}
+\eulersubheading{7.5 melakukan perhitungan terkait analisis data statistika}
+\begin{eulercomment}
+deskriptif (distribusi frekuensi, rata-rata, simpangan baku, median,
+kuartil, dsb.)
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ menyiapkan data
+\end{eulerttcomment}
+\begin{eulerprompt}
+>datadesk = x;
+\end{eulerprompt}
+\begin{eulercomment}
+ukuran pemusatan dan penyebaran data
+\end{eulercomment}
+\begin{eulerprompt}
+>mean(datadesk)
+\end{eulerprompt}
+\begin{euleroutput}
+  47.611455669
+\end{euleroutput}
+\begin{eulerprompt}
+>median(datadesk)
+\end{eulerprompt}
+\begin{euleroutput}
+  47.20083798
+\end{euleroutput}
+\begin{eulerprompt}
+>n = cols(datadesk);
+>ssampel = sqrt(sum((datadesk - mean(datadesk))^2) / (n - 1))
+\end{eulerprompt}
+\begin{euleroutput}
+  10.3531709059
+\end{euleroutput}
+\begin{eulerprompt}
+>spop = sqrt(sum((datadesk - mean(datadesk))^2) / n)
+\end{eulerprompt}
+\begin{euleroutput}
+  10.3012749856
+\end{euleroutput}
+\begin{eulerprompt}
+>varsampel = sum((datadesk - mean(datadesk))^2) / (n - 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  107.188147807
+\end{euleroutput}
+\begin{eulerprompt}
+>min(datadesk), max(datadesk)
+\end{eulerprompt}
+\begin{euleroutput}
+  23.5563566121
+  84.4132438973
+\end{euleroutput}
+\begin{eulercomment}
+Kuartil dan Kuantil
+\end{eulercomment}
+\begin{eulerprompt}
+>quartiles(datadesk)
+\end{eulerprompt}
+\begin{euleroutput}
+  [23.5564,  40.2332,  47.2008,  53.0473,  66.463]
+\end{euleroutput}
+\begin{eulerprompt}
+>quantile(datadesk, 0.1)
+\end{eulerprompt}
+\begin{euleroutput}
+  35.66688022
+\end{euleroutput}
+\begin{eulerprompt}
+>quantile(datadesk, 0.25)
+\end{eulerprompt}
+\begin{euleroutput}
+  40.3596002777
+\end{euleroutput}
+\begin{eulerprompt}
+>quantile(datadesk, 0.75)
+\end{eulerprompt}
+\begin{euleroutput}
+  53.0300814386
+\end{euleroutput}
+\begin{eulerprompt}
+>quantile(datadesk, 0.9)
+\end{eulerprompt}
+\begin{euleroutput}
+  59.2527726346
+\end{euleroutput}
+\begin{eulercomment}
+Distribusi frekuensi per interval kelas
+\end{eulercomment}
+\begin{eulerprompt}
+>count(datadesk, 6)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0,  0,  0,  0,  0]
+\end{euleroutput}
+\eulersubheading{7.6 menggambar grafik statistika (diagram kotak, diagram batang,}
+\begin{eulercomment}
+diagram lingkaran, diagram bintang, diagram impuls, histogram, kurva
+fungsi kerapatan probabilitas, kurva fungsi distribusi kumulatif,
+diagram titik, diagram garis, kurva regresi,  dsb.)
+
+
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(x, >histogram)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-001.png}
+\begin{eulerprompt}
+>plot2d(xgr, ygr, >bar)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-002.png}
+\begin{eulerprompt}
+>plot2d(xgr, ygr, >points)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-003.png}
+\begin{eulerprompt}
+>plot2d(xgr, ygr, >steps)
+
+\end{eulerprompt}
+\begin{euleroutput}
+  Commands must be separated by semicolon or comma!
+  Found: 
+   (character 10)
+  You can disable this in the Options menu.
+  Error in:
+  plot2d(xgr, ygr, >steps)
+   ...
+                          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-004.png}
+\begin{eulerprompt}
+>koef = polyfit(xgr, ygr, 1);
+>xgaris = linspace(1, 10, 100);
+>plot2d(xgr, ygr, >points);
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-005.png}
+\begin{eulerprompt}
+>plot2d(xgaris, polyval(koef, xgaris), >add)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-006.png}
+\begin{eulerprompt}
+>plot2d("(1/(10*sqrt(2*pi)))*exp(-0.5*((x-50)/10)^2)", 20, 80)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-007.png}
+\begin{eulerprompt}
+>plot2d("0.5*(1+erf(x/sqrt(2)))", -4, 4)
+>insimg
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Regina25030630072-008.png}
+\eulersubheading{7.7 menampilkan tabel frame data}
+\begin{eulerprompt}
+>tabelNilai = [1, 70, 82; 2, 75, 85; 3, 68, 79; 4, 80, 91; 5, 74, 86];
+>tabelNilai
+\end{eulerprompt}
+\begin{euleroutput}
+              1            70            82 
+              2            75            85 
+              3            68            79 
+              4            80            91 
+              5            74            86 
+\end{euleroutput}
+\begin{eulerprompt}
+>posttest = tabelNilai[, 3];
+>posttest
+\end{eulerprompt}
+\begin{euleroutput}
+             82 
+             85 
+             79 
+             91 
+             86 
+\end{euleroutput}
+\begin{eulerprompt}
+>datasample = readtable("sample.csv");
+>datasample[1:10, 1:4]
+\end{eulerprompt}
+\begin{euleroutput}
+              0            57            52            41 
+              1            68            59            53 
+              0            44            33            54 
+              0            63            44            47 
+              0            47            52            57 
+              0            44            52            51 
+              0            50            59            42 
+              0            34            46            45 
+              0            63            57            54 
+              0            57            55            52 
+\end{euleroutput}
+\eulersubheading{7.8 melakukan berbagai perhitungan untuk uji statistika}
+\begin{eulercomment}
+Uji rata rata satu sampel
+\end{eulercomment}
+\begin{eulerprompt}
+>mu0 = 50;
+>n = cols(x);
+>rataX = mean(x);
+>sX = sqrt(sum((x - rataX)^2) / (n - 1));
+>thitung = (rataX - mu0) / (sX / sqrt(n));
+>thitung
+\end{eulerprompt}
+\begin{euleroutput}
+  -2.30706549013
+\end{euleroutput}
+\begin{eulercomment}
+Selang kepercayaan
+\end{eulercomment}
+\begin{eulerprompt}
+>z = 1.96;
+>marginError = z * (sX / sqrt(n));
+>batasBawah = rataX - marginError;
+>batasAtas = rataX + marginError;
+>batasBawah, batasAtas
+\end{eulerprompt}
+\begin{euleroutput}
+  45.5822341714
+  49.6406771665
+\end{euleroutput}
+\begin{eulercomment}
+Uji korelasi dan regresi linear sederhana
+\end{eulercomment}
+\begin{eulerprompt}
+>mx = mean(xgr);
+>my = mean(ygr);
+>b1 = sum((xgr - mx) * (ygr - my)) / sum((xgr - mx)^2);
+>b0 = my - b1 * mx;
+>rKorelasi = sum((xgr - mx) * (ygr - my)) / sqrt(sum((xgr - mx)^2) * sum((ygr - my)^2));
+>b0, b1, rKorelasi
+\end{eulerprompt}
+\begin{euleroutput}
+  10
+  2.07272727273
+  0.978213488809
+\end{euleroutput}
+\eulersubheading{7.9 menyimpan data dan hasil analisis statistika ke dalam}
+\begin{eulercomment}
+file/berkas dengan berbagai format
+\end{eulercomment}
+\begin{eulerprompt}
+>hasilAnalisis = [rataX, sX, thitung, batasBawah, batasAtas, rKorelasi];
+>hasilAnalisis
+\end{eulerprompt}
+\begin{euleroutput}
+  [47.6115,  10.3532,  -2.30707,  45.5822,  49.6407,  0.978213]
+\end{euleroutput}
+\begin{eulerprompt}
+>writematrix(hasilAnalisis, "hasil_analisis_statistika.csv")
+>writematrix(tabelNilai, "tabel_nilai_hasil.dat")
+\end{eulerprompt}
+\begin{eulercomment}
+Panggil Ulang
+\end{eulercomment}
+\begin{eulerprompt}
+>cekFile = readmatrix("hasil_analisis_statistika.csv");
+>cekFile
+\end{eulerprompt}
+\begin{euleroutput}
+  [47.6115,  10.3532,  -2.30707,  45.5822,  49.6407,  0.978213]
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}
